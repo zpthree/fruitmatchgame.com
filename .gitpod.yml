@@ -1,0 +1,5 @@
+tasks:
+  - before: |
+      git clone https://github.com/zpthree/gitpod-dotfiles.git /workspace/dotfiles
+      sh /workspace/dotfiles/base.sh
+      zsh
