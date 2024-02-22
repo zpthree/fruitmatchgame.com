@@ -57,10 +57,10 @@ export default function Index() {
   }
 
   return (
-    <div className="dark:bg-black" style={{ height: '100vh' }}>
+    <div className="dark:bg-black" style={{ height: '100dvh' }}>
       <div className="max-w-2xl p-4 lg:p-10 mx-auto text-center space-y-5">
         <h1 className="text-3xl h-14 lg:text-4xl font-bold mb-10 dark:text-gray-100">Fruit Match Game</h1>
-        <div className="h-[calc(100vh-40px-20px-32px-56px-80px)] lg:h-[calc(100vh-40px-20px-80px-56px-80px)] overflow-y-auto flex flex-col-reverse gap-4">
+        <div className="h-[calc(100dvh-40px-20px-32px-56px-80px)] lg:h-[calc(100dvh-40px-20px-80px-56px-80px)] overflow-y-auto flex flex-col-reverse gap-4">
         {attempts.map((attempt, index) => (
           <div className="grid grid-cols-6 gap-4" key={index}>
             <label htmlFor={`attempt-${index}-col-1`} className="col-span-1 aspect-square rounded-md bg-gray-100 dark:bg-gray-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-gray-600">{attempt[0]}<input id={`attempt-${index}-col-1`} type="checkbox" className="hidden" /></label>
@@ -85,7 +85,7 @@ export default function Index() {
       </div>
       {status === 'GAME_OVER' && (
         <div>
-          <motion.div initial={{ opacity: 0, y: "-100vh" }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="bg-white absolute inset-0 transform -translate-x-full -translate-y-full rounded-lg">
+          <motion.div initial={{ opacity: 0, y: "-100dvh" }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="bg-white absolute inset-0 transform -translate-x-full -translate-y-full rounded-lg">
             <div className="fixed inset-0 dark:bg-black dark:text-white">
               <div className="max-w-xl mx-auto px-4 py-10 lg:p-20">
                 <h2 className="text-3xl lg:text-5xl font-bold mb-4">You did it!</h2>
