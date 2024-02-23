@@ -78,7 +78,7 @@ export default function Index() {
     <div className="dark:bg-black" style={{ height: '100dvh' }}>
       <div className="text-center">
         <h1 className="h-20 p-4 text-3xl font-bold border-b lg:text-4xl dark:text-zinc-100 border-zinc-100 dark:border-zinc-900">Fruit Match</h1>
-        <div className="flex flex-col-reverse max-w-2xl h-[calc(100dvh-5px-20px-16px-56px-80px)] gap-4 p-4 mx-auto overflow-y-auto overscroll-contain fruit-rows lg:p-10">
+        <div className="flex flex-col-reverse max-w-2xl h-[calc(100dvh-5px-20px-16px-56px-80px)] gap-4 p-4 mx-auto overflow-y-auto overscroll-contain fruit-rows lg:py-10">
         {attempts.map((attempt, index) => (
           <div className="grid grid-cols-6 gap-4 fruit-row" key={index}>
             <label htmlFor={`attempt-${index}-col-1`} className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[0]}<input id={`attempt-${index}-col-1`} type="checkbox" className="hidden" /></label>
