@@ -31,7 +31,7 @@ export default function Index() {
   const [attempts, setAttempts] = useState([[]]);
   const [status, setStatus] = useState('PLAYING');
   const { fruits, newFruits } = useLoaderData();
-  console.log(fruits);
+
   function getCurrentCorrect() {
     const currentAttempt = attempts.slice(-1)[0];
     const correct = fruits.filter((fruit, index) => currentAttempt[index] === fruit);
@@ -76,9 +76,9 @@ export default function Index() {
 
   return (
     <div className="dark:bg-black" style={{ height: '100dvh' }}>
-      <div className="max-w-2xl p-4 pt-10 mx-auto space-y-5 text-center lg:px-10">
-        <h1 className="mb-10 text-3xl font-bold h-14 lg:text-4xl dark:text-zinc-100">Fruit Match Game</h1>
-        <div className="h-[calc(100dvh-40px-80px-32px-56px-80px)] overflow-y-auto overscroll-contain flex flex-col-reverse gap-4 fruit-rows">
+      <div className="text-center">
+        <h1 className="h-20 p-4 text-3xl font-bold border-b lg:text-4xl dark:text-zinc-100 border-zinc-100 dark:border-zinc-900">Fruit Match Game</h1>
+        <div className="flex flex-col-reverse max-w-2xl h-[calc(100dvh-5px-20px-32px-56px-80px)] gap-4 p-4 mx-auto overflow-y-auto overscroll-contain fruit-rows lg:p-10">
         {attempts.map((attempt, index) => (
           <div className="grid grid-cols-6 gap-4 fruit-row" key={index}>
             <label htmlFor={`attempt-${index}-col-1`} className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[0]}<input id={`attempt-${index}-col-1`} type="checkbox" className="hidden" /></label>
@@ -90,21 +90,23 @@ export default function Index() {
           </div>
         )).reverse()}
         </div>
-        <div className="grid justify-center h-20 grid-cols-6 gap-5 pt-5 border-t border-zinc-100 dark:border-zinc-900">
-          {newFruits.map((fruit, index) => (
-              !attempts.slice(-1)[0].includes(fruit) ? (
-                <button key={index} className="flex items-center justify-center col-span-1 text-fruit-5xl aspect-square" onClick={handleFruitClick}>{fruit}</button>
-              ) : (
-                <div key={index} className="flex items-center justify-center col-span-1 text-fruit-5xl aspect-square"></div>
-              )
-            ))
-          }
-          <button type="button" onClick={handleDeleteClick} className="flex items-center justify-center rounded-md dark:text-zinc-400">
-            <span className="sr-only">Delete</span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="" stroke="currentColor" className="w-10 h-10">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9.75 14.25 12m0 0 2.25 2.25M14.25 12l2.25-2.25M14.25 12 12 14.25m-2.58 4.92-6.374-6.375a1.125 1.125 0 0 1 0-1.59L9.42 4.83c.21-.211.497-.33.795-.33H19.5a2.25 2.25 0 0 1 2.25 2.25v10.5a2.25 2.25 0 0 1-2.25 2.25h-9.284c-.298 0-.585-.119-.795-.33Z" />
-            </svg>
-          </button>
+        <div className="border-t border-zinc-100 dark:border-zinc-900">
+          <div className="grid justify-center max-w-2xl grid-cols-6 gap-5 px-4 mx-auto h-28">
+            {newFruits.map((fruit, index) => (
+                !attempts.slice(-1)[0].includes(fruit) ? (
+                  <button key={index} className="flex items-center justify-center col-span-1 text-fruit-5xl" onClick={handleFruitClick}>{fruit}</button>
+                ) : (
+                  <div key={index} className="flex items-center justify-center col-span-1 text-fruit-5xl"></div>
+                )
+              ))
+            }
+            <button type="button" onClick={handleDeleteClick} className="flex items-center justify-center rounded-md dark:text-zinc-400">
+              <span className="sr-only">Delete</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="" stroke="currentColor" className="w-10 h-10">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9.75 14.25 12m0 0 2.25 2.25M14.25 12l2.25-2.25M14.25 12 12 14.25m-2.58 4.92-6.374-6.375a1.125 1.125 0 0 1 0-1.59L9.42 4.83c.21-.211.497-.33.795-.33H19.5a2.25 2.25 0 0 1 2.25 2.25v10.5a2.25 2.25 0 0 1-2.25 2.25h-9.284c-.298 0-.585-.119-.795-.33Z" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
       {status === 'GAME_OVER' && (
