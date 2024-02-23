@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { MetaFunction } from "@remix-run/node";
 import { motion } from "framer-motion";
+import { useLoaderData } from '@remix-run/react';
 
 export const meta: MetaFunction = () => {
   return [
@@ -8,6 +9,14 @@ export const meta: MetaFunction = () => {
     { name: "description", content: "Welcome to Remix!" },
   ];
 };
+
+export async function loader() {
+  const allFruits = ['🍎', '🍌', '🍉', '🍓', '🍒', '🍍', '🥭', '🥝', '🍑', '🫐', '🍊', '🍇', '🍈', '🍋', '🍏', '🍐'];
+  const fruits = shuffle([...allFruits]).splice(0, 5);
+  const newFruits = shuffle([...fruits]);
+
+  return { fruits, newFruits };
+}
 
 function shuffle(array) {
   for (let i = array.length - 1; i > 0; i--) {
@@ -17,13 +26,11 @@ function shuffle(array) {
   return array;
 }
 
-const allFruits = ['🍎', '🍌', '🍉', '🍓', '🍒', '🍍', '🥭', '🥝', '🍑', '🫐', '🍊', '🍇', '🍈', '🍋', '🍏', '🍐'];
-const fruits = shuffle([...allFruits]).splice(0, 5);
-const newFruits = shuffle([...fruits]);
 
 export default function Index() {
   const [attempts, setAttempts] = useState([[]]);
   const [status, setStatus] = useState('PLAYING');
+  const { fruits, newFruits } = useLoaderData();
 
   function getCurrentCorrect() {
     const currentAttempt = attempts.slice(-1)[0];
@@ -56,38 +63,49 @@ export default function Index() {
     setStatus('GAME_OVER:CLOSED');
   }
 
+  function handleDeleteClick() {
+    attempts.slice(-1)[0].pop();
+    setAttempts([...attempts]);
+  }
+
   return (
     <div className="dark:bg-black" style={{ height: '100dvh' }}>
-      <div className="max-w-2xl p-4 lg:p-10 mx-auto text-center space-y-5">
-        <h1 className="text-3xl h-14 lg:text-4xl font-bold mb-10 dark:text-gray-100">Fruit Match Game</h1>
-        <div className="h-[calc(100dvh-40px-20px-32px-56px-80px)] lg:h-[calc(100dvh-40px-20px-80px-56px-80px)] overflow-y-auto overscroll-contain flex flex-col-reverse gap-4">
+      <div className="max-w-2xl p-4 pt-10 mx-auto space-y-5 text-center lg:px-10">
+        <h1 className="mb-10 text-3xl font-bold h-14 lg:text-4xl dark:text-zinc-100">Fruit Match Game</h1>
+        <div className="h-[calc(100dvh-40px-80px-32px-56px-80px)] overflow-y-auto overscroll-contain flex flex-col-reverse gap-4">
         {attempts.map((attempt, index) => (
           <div className="grid grid-cols-6 gap-4" key={index}>
-            <label htmlFor={`attempt-${index}-col-1`} className="col-span-1 aspect-square rounded-md bg-gray-100 dark:bg-gray-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-gray-600">{attempt[0]}<input id={`attempt-${index}-col-1`} type="checkbox" className="hidden" /></label>
-            <label htmlFor={`attempt-${index}-col-2`} className="col-span-1 aspect-square rounded-md bg-gray-100 dark:bg-gray-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-gray-600">{attempt[1]}<input id={`attempt-${index}-col-2`} type="checkbox" className="hidden" /></label>
-            <label htmlFor={`attempt-${index}-col-3`} className="col-span-1 aspect-square rounded-md bg-gray-100 dark:bg-gray-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-gray-600">{attempt[2]}<input id={`attempt-${index}-col-3`} type="checkbox" className="hidden" /></label>
-            <label htmlFor={`attempt-${index}-col-4`} className="col-span-1 aspect-square rounded-md bg-gray-100 dark:bg-gray-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-gray-600">{attempt[3]}<input id={`attempt-${index}-col-4`} type="checkbox" className="hidden" /></label>
-            <label htmlFor={`attempt-${index}-col-5`} className="col-span-1 aspect-square rounded-md bg-gray-100 dark:bg-gray-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-gray-600">{attempt[4]}<input id={`attempt-${index}-col-5`} type="checkbox" className="hidden" /></label>
-            <div className="col-span-1 aspect-square rounded-md bg-gray-100 dark:bg-gray-900 text-3xl sm:text-5xl font-bold text-gray-600 dark:text-gray-300 flex items-center justify-center border-2 border-transparent has-[:checked]:border-gray-600">{attempt[4] ? getRowCorrect(index) : ''}</div>
+            <label htmlFor={`attempt-${index}-col-1`} className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[0]}<input id={`attempt-${index}-col-1`} type="checkbox" className="hidden" /></label>
+            <label htmlFor={`attempt-${index}-col-2`} className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[1]}<input id={`attempt-${index}-col-2`} type="checkbox" className="hidden" /></label>
+            <label htmlFor={`attempt-${index}-col-3`} className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[2]}<input id={`attempt-${index}-col-3`} type="checkbox" className="hidden" /></label>
+            <label htmlFor={`attempt-${index}-col-4`} className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[3]}<input id={`attempt-${index}-col-4`} type="checkbox" className="hidden" /></label>
+            <label htmlFor={`attempt-${index}-col-5`} className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[4]}<input id={`attempt-${index}-col-5`} type="checkbox" className="hidden" /></label>
+            <div className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl font-bold text-zinc-600 dark:text-zinc-300 flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[4] ? getRowCorrect(index) : ''}</div>
           </div>
         )).reverse()}
         </div>
-        <div className="grid grid-cols-5 gap-5 justify-center h-20">
+        <div className="grid justify-center h-20 grid-cols-6 gap-5 pt-5 border-t border-zinc-100 dark:border-zinc-900">
           {newFruits.map((fruit, index) => (
               !attempts.slice(-1)[0].includes(fruit) ? (
-                <button key={index} className="col-span-1 aspect-square text-5xl flex items-center justify-center" onClick={handleFruitClick}>{fruit}</button>
+                <button key={index} className="flex items-center justify-center col-span-1 text-fruit-5xl aspect-square" onClick={handleFruitClick}>{fruit}</button>
               ) : (
-                <div key={index} className="col-span-1 aspect-square text-5xl flex items-center justify-center"></div>
+                <div key={index} className="flex items-center justify-center col-span-1 text-fruit-5xl aspect-square"></div>
               )
             ))
           }
+          <button type="button" onClick={handleDeleteClick} className="flex items-center justify-center rounded-md dark:text-zinc-400">
+            <span className="sr-only">Delete</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="" stroke="currentColor" className="w-10 h-10">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9.75 14.25 12m0 0 2.25 2.25M14.25 12l2.25-2.25M14.25 12 12 14.25m-2.58 4.92-6.374-6.375a1.125 1.125 0 0 1 0-1.59L9.42 4.83c.21-.211.497-.33.795-.33H19.5a2.25 2.25 0 0 1 2.25 2.25v10.5a2.25 2.25 0 0 1-2.25 2.25h-9.284c-.298 0-.585-.119-.795-.33Z" />
+            </svg>
+          </button>
         </div>
       </div>
       {status === 'GAME_OVER' && (
-        <motion.div initial={{ opacity: 0, y: "-100dvh" }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="bg-white absolute inset-0 transform -translate-x-full -translate-y-full rounded-lg overscroll-contain">
+        <motion.div initial={{ opacity: 0, y: "-100dvh" }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="absolute inset-0 transform -translate-x-full -translate-y-full bg-white rounded-lg overscroll-contain">
         <div className="fixed inset-0 dark:bg-black dark:text-white">
-          <div className="max-w-xl mx-auto px-4 py-10 lg:p-20">
-            <h2 className="text-3xl lg:text-5xl font-bold mb-4">You did it!</h2>
+          <div className="max-w-xl px-4 py-10 mx-auto lg:p-20">
+            <h2 className="mb-4 text-3xl font-bold lg:text-5xl">You did it!</h2>
             {attempts.length < 5 ? (
               <p className="text-2xl leading-normal">You matched all the fruit in only {attempts.length} attempts. Nice job!</p>
             ) : attempts.length < 10 ? (
@@ -95,7 +113,7 @@ export default function Index() {
             ) : (
               <p className="text-2xl leading-normal">It took awhile but you never gave up and matched all the fruit in {attempts.length} attempts! Don&apos;t feel too bad. There&apos;s always next time!</p>
             )}
-            <button type="button" className="bg-blue-500 rounded-md text-lg font-semibold px-4 py-1 mt-4 hover:bg-blue-700" onClick={handleCloseClick}>Close</button>
+            <button type="button" className="px-4 py-1 mt-4 text-lg font-semibold bg-blue-500 rounded-md hover:bg-blue-700" onClick={handleCloseClick}>Close</button>
           </div>
         </div>
       </motion.div>
