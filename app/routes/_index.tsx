@@ -5,8 +5,8 @@ import { useLoaderData } from '@remix-run/react';
 
 export const meta: MetaFunction = () => {
   return [
-    { title: "New Remix App" },
-    { name: "description", content: "Welcome to Remix!" },
+    { title: "Fruit Match" },
+    { name: "description", content: "Put the fruit in the correct order to win!" },
   ];
 };
 
