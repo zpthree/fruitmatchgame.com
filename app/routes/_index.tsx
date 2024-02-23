@@ -28,7 +28,7 @@ function shuffle(array) {
 
 
 export default function Index() {
-  const [attempts, setAttempts] = useState([[]]);
+  const [attempts, setAttempts] = useState([[], [], [], [], [], []]);
   const [status, setStatus] = useState('PLAYING');
   const { fruits, newFruits } = useLoaderData();
 
@@ -56,6 +56,12 @@ export default function Index() {
         return setStatus('GAME_OVER');
       }
       setAttempts([...attempts, []]);
+
+      if (typeof window !== 'undefined') {
+        const fruitRows = document.querySelector(".fruit-rows")
+        fruitRows?.scrollTo(0, fruitRows.scrollHeight);
+      }
+
     }
   }
 
@@ -72,9 +78,9 @@ export default function Index() {
     <div className="dark:bg-black" style={{ height: '100dvh' }}>
       <div className="max-w-2xl p-4 pt-10 mx-auto space-y-5 text-center lg:px-10">
         <h1 className="mb-10 text-3xl font-bold h-14 lg:text-4xl dark:text-zinc-100">Fruit Match Game</h1>
-        <div className="h-[calc(100dvh-40px-80px-32px-56px-80px)] overflow-y-auto overscroll-contain flex flex-col-reverse gap-4">
+        <div className="h-[calc(100dvh-40px-80px-32px-56px-80px)] overflow-y-auto overscroll-contain flex flex-col-reverse gap-4 fruit-rows">
         {attempts.map((attempt, index) => (
-          <div className="grid grid-cols-6 gap-4" key={index}>
+          <div className="grid grid-cols-6 gap-4 fruit-row" key={index}>
             <label htmlFor={`attempt-${index}-col-1`} className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[0]}<input id={`attempt-${index}-col-1`} type="checkbox" className="hidden" /></label>
             <label htmlFor={`attempt-${index}-col-2`} className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[1]}<input id={`attempt-${index}-col-2`} type="checkbox" className="hidden" /></label>
             <label htmlFor={`attempt-${index}-col-3`} className="col-span-1 aspect-square rounded-md bg-zinc-100 dark:bg-zinc-900 text-3xl sm:text-5xl flex items-center justify-center border-2 border-transparent has-[:checked]:border-zinc-600">{attempt[2]}<input id={`attempt-${index}-col-3`} type="checkbox" className="hidden" /></label>
