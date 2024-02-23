@@ -28,7 +28,7 @@ function shuffle(array) {
 
 
 export default function Index() {
-  const [attempts, setAttempts] = useState([[], [], [], [], [], []]);
+  const [attempts, setAttempts] = useState([[]]);
   const [status, setStatus] = useState('PLAYING');
   const { fruits, newFruits } = useLoaderData();
 
