@@ -77,7 +77,7 @@ export default function Index() {
   return (
     <div className="dark:bg-black" style={{ height: '100dvh' }}>
       <div className="text-center">
-        <h1 className="h-20 p-4 text-3xl font-bold border-b lg:text-4xl dark:text-zinc-100 border-zinc-100 dark:border-zinc-900">Fruit Match Game</h1>
+        <h1 className="h-20 p-4 text-3xl font-bold border-b lg:text-4xl dark:text-zinc-100 border-zinc-100 dark:border-zinc-900">Fruit Match</h1>
         <div className="flex flex-col-reverse max-w-2xl h-[calc(100dvh-5px-20px-16px-56px-80px)] gap-4 p-4 mx-auto overflow-y-auto overscroll-contain fruit-rows lg:p-10">
         {attempts.map((attempt, index) => (
           <div className="grid grid-cols-6 gap-4 fruit-row" key={index}>
