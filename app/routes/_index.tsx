@@ -31,7 +31,7 @@ export default function Index() {
   const [attempts, setAttempts] = useState([[]]);
   const [status, setStatus] = useState('PLAYING');
   const { fruits, newFruits } = useLoaderData();
-
+  console.log(fruits);
   function getCurrentCorrect() {
     const currentAttempt = attempts.slice(-1)[0];
     const correct = fruits.filter((fruit, index) => currentAttempt[index] === fruit);
@@ -109,15 +109,15 @@ export default function Index() {
       </div>
       {status === 'GAME_OVER' && (
         <motion.div initial={{ opacity: 0, y: "-100dvh" }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="absolute inset-0 transform -translate-x-full -translate-y-full bg-white rounded-lg overscroll-contain">
-        <div className="fixed inset-0 dark:bg-black dark:text-white">
+        <div className="fixed inset-0 flex items-center justify-center dark:bg-black dark:text-white">
           <div className="max-w-xl px-4 py-10 mx-auto lg:p-20">
             <h2 className="mb-4 text-3xl font-bold lg:text-5xl">You did it!</h2>
             {attempts.length < 5 ? (
-              <p className="text-2xl leading-normal">You matched all the fruit in only {attempts.length} attempts. Nice job!</p>
+              <p className="text-2xl leading-normal">You matched all the fruit in only <span className="inline-block font-bold text-blue-500">{attempts.length}</span> attempts. Nice job!</p>
             ) : attempts.length < 10 ? (
-              <p className="text-2xl leading-normal">You matched all the fruit in only {attempts.length} attempts.</p>
+              <p className="text-2xl leading-normal">You matched all the fruit in only <span className="inline-block font-bold text-blue-500">{attempts.length}</span> attempts.</p>
             ) : (
-              <p className="text-2xl leading-normal">It took awhile but you never gave up and matched all the fruit in {attempts.length} attempts! Don&apos;t feel too bad. There&apos;s always next time!</p>
+              <p className="text-2xl leading-normal">It took awhile but you never gave up and matched all the fruit in <span className="inline-block font-bold text-blue-500">{attempts.length}</span> attempts! Don&apos;t feel too bad. There&apos;s always next time!</p>
             )}
             <button type="button" className="px-4 py-1 mt-4 text-lg font-semibold bg-blue-500 rounded-md hover:bg-blue-700" onClick={handleCloseClick}>Close</button>
           </div>
