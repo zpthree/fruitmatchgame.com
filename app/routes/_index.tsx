@@ -155,7 +155,7 @@ export default function Index() {
       )}
       {isInfoOpen && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="absolute inset-0 bg-white rounded-lg overscroll-contain ">
-        <div className="fixed inset-0 flex items-start justify-center px-4 py-10 overflow-auto md:items-center lg:p-20 dark:bg-black dark:text-white">
+        <div className="fixed inset-0 flex items-center justify-center px-4 py-10 overflow-auto lg:p-20 dark:bg-black dark:text-white">
           <div className="max-w-md mx-auto text-center">
             <p className="mb-4 text-5xl font-bold">🍎</p>
             <h2 className="mb-4 text-xl font-bold md:text-3xl">About Fruit Match</h2>
