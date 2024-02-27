@@ -1,7 +1,7 @@
 import { useState } from 'react';
+import { useRevalidator , useLoaderData } from "@remix-run/react";
 import type { MetaFunction } from "@remix-run/node";
 import { motion } from "framer-motion";
-import { useLoaderData } from '@remix-run/react';
 
 export const meta: MetaFunction = () => {
   return [
@@ -31,6 +31,13 @@ export default function Index() {
   const [attempts, setAttempts] = useState([[]]);
   const [status, setStatus] = useState('PLAYING');
   const { fruits, newFruits } = useLoaderData();
+  const revalidator = useRevalidator();
+
+  function reloadWindow() {
+    setAttempts([[]]);
+    setStatus('PLAYING');
+    revalidator.revalidate();
+  }
 
   function getCurrentCorrect() {
     const currentAttempt = attempts.slice(-1)[0];
@@ -77,7 +84,14 @@ export default function Index() {
   return (
     <div className="dark:bg-black" style={{ height: '100dvh' }}>
       <div className="text-center">
-        <h1 className="h-20 p-4 text-3xl font-bold border-b lg:text-4xl dark:text-zinc-100 border-zinc-100 dark:border-zinc-900">Fruit Match</h1>
+        <div className="relative flex items-center justify-between h-20 p-4 border-b border-zinc-100 dark:border-zinc-900 lg:justify-center">
+          <h1 className="text-3xl font-bold lg:text-4xl dark:text-zinc-100">🍎 Fruit Match</h1>
+          <div className="flex items-center p-4 lg:absolute lg:top-0 lg:bottom-0 lg:right-0">
+            <button type="button" className="px-3 py-1 bg-blue-500 rounded-sm dark:text-zinc-100" onClick={reloadWindow}>
+              New Game
+            </button>
+          </div>
+        </div>
         <div className="flex flex-col-reverse max-w-2xl h-[calc(100dvh-5px-20px-16px-56px-80px)] gap-4 p-4 mx-auto overflow-y-auto overscroll-contain fruit-rows lg:py-10">
         {attempts.map((attempt, index) => (
           <div className="grid grid-cols-6 gap-4 fruit-row" key={index}>
@@ -100,28 +114,36 @@ export default function Index() {
                 )
               ))
             }
-            <button type="button" onClick={handleDeleteClick} className="flex items-center justify-center rounded-md dark:text-zinc-400">
-              <span className="sr-only">Delete</span>
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="" stroke="currentColor" className="w-10 h-10">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9.75 14.25 12m0 0 2.25 2.25M14.25 12l2.25-2.25M14.25 12 12 14.25m-2.58 4.92-6.374-6.375a1.125 1.125 0 0 1 0-1.59L9.42 4.83c.21-.211.497-.33.795-.33H19.5a2.25 2.25 0 0 1 2.25 2.25v10.5a2.25 2.25 0 0 1-2.25 2.25h-9.284c-.298 0-.585-.119-.795-.33Z" />
-              </svg>
-            </button>
+            {status === 'PLAYING' && (
+              <button type="button" onClick={handleDeleteClick} className="flex items-center justify-center rounded-md dark:text-zinc-400">
+                <span className="sr-only">Delete</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="" stroke="currentColor" className="w-10 h-10">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9.75 14.25 12m0 0 2.25 2.25M14.25 12l2.25-2.25M14.25 12 12 14.25m-2.58 4.92-6.374-6.375a1.125 1.125 0 0 1 0-1.59L9.42 4.83c.21-.211.497-.33.795-.33H19.5a2.25 2.25 0 0 1 2.25 2.25v10.5a2.25 2.25 0 0 1-2.25 2.25h-9.284c-.298 0-.585-.119-.795-.33Z" />
+                </svg>
+              </button>
+            )}
           </div>
         </div>
       </div>
       {status === 'GAME_OVER' && (
-        <motion.div initial={{ opacity: 0, y: "-100dvh" }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="absolute inset-0 transform -translate-x-full -translate-y-full bg-white rounded-lg overscroll-contain">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="absolute inset-0 bg-white rounded-lg overscroll-contain">
         <div className="fixed inset-0 flex items-center justify-center dark:bg-black dark:text-white">
-          <div className="max-w-xl px-4 py-10 mx-auto lg:p-20">
+          <div className="max-w-xl px-4 py-10 mx-auto text-center lg:p-20">
+            <p className="mb-4 text-5xl font-bold">🥳</p>
             <h2 className="mb-4 text-3xl font-bold lg:text-5xl">You did it!</h2>
             {attempts.length < 5 ? (
               <p className="text-2xl leading-normal">You matched all the fruit in only <span className="inline-block font-bold text-blue-500">{attempts.length}</span> attempts. Nice job!</p>
             ) : attempts.length < 10 ? (
               <p className="text-2xl leading-normal">You matched all the fruit in only <span className="inline-block font-bold text-blue-500">{attempts.length}</span> attempts.</p>
             ) : (
-              <p className="text-2xl leading-normal">It took awhile but you never gave up and matched all the fruit in <span className="inline-block font-bold text-blue-500">{attempts.length}</span> attempts! Don&apos;t feel too bad. There&apos;s always next time!</p>
+              <p className="text-2xl leading-normal">It took awhile but you never gave up and matched all the fruit in <span className="inline-block font-bold text-blue-500">{attempts.length}</span> attempts!</p>
             )}
-            <button type="button" className="px-4 py-1 mt-4 text-lg font-semibold bg-blue-500 rounded-md hover:bg-blue-700" onClick={handleCloseClick}>Close</button>
+            <div className="flex items-center justify-center gap-4 mt-8">
+              <button type="button" className="px-4 py-1 text-lg bg-blue-500 rounded-md hover:bg-blue-700 dark:text-zinc-100" onClick={reloadWindow}>
+                New Game
+              </button>
+              <button type="button" className="px-4 py-1 text-lg font-semibold rounded-md bg-zinc-800 hover:bg-blue-700" onClick={handleCloseClick}>Close</button>
+            </div>
           </div>
         </div>
       </motion.div>
