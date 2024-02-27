@@ -29,7 +29,7 @@ function shuffle(array) {
 
 export default function Index() {
   const [attempts, setAttempts] = useState([[]]);
-  const [status, setStatus] = useState('PLAYING');
+  const [status, setStatus] = useState('GAME_OVER');
   const [isInfoOpen, setInfoOpen] = useState(true);
   const { fruits, newFruits } = useLoaderData();
   const revalidator = useRevalidator();
@@ -144,10 +144,10 @@ export default function Index() {
               <p className="text-2xl leading-normal">It took awhile but you never gave up and matched all the fruit in <span className="inline-block font-bold text-blue-500">{attempts.length}</span> attempts!</p>
             )}
             <div className="flex items-center justify-center gap-4 mt-8">
-              <button type="button" className="px-4 py-1 text-lg bg-blue-500 rounded-md hover:bg-blue-700 dark:text-zinc-100" onClick={reloadWindow}>
+              <button type="button" className="px-4 py-1 text-lg text-white bg-blue-500 rounded-md hover:bg-blue-700 dark:text-zinc-100" onClick={reloadWindow}>
                 New Game
               </button>
-              <button type="button" className="px-4 py-1 text-lg font-semibold rounded-md bg-zinc-800 hover:bg-blue-700" onClick={handleCloseClick}>Close</button>
+              <button type="button" className="px-4 py-1 text-lg font-semibold rounded-md bg-zinc-200 dark:bg-zinc-800 hover:text-white hover:bg-blue-700" onClick={handleCloseClick}>Close</button>
             </div>
           </div>
         </div>
