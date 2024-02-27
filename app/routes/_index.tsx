@@ -88,7 +88,7 @@ export default function Index() {
           <h1 className="text-3xl font-bold lg:text-4xl dark:text-zinc-100">🍎 Fruit Match</h1>
           <div className="flex items-center p-4 lg:absolute lg:top-0 lg:bottom-0 lg:right-0">
             <button type="button" className="px-3 py-1 bg-blue-500 rounded-sm dark:text-zinc-100" onClick={reloadWindow}>
-              New Game
+              New <span className="sr-only lg:not-sr-only">Game</span>
             </button>
           </div>
         </div>
