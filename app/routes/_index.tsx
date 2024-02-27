@@ -30,6 +30,7 @@ function shuffle(array) {
 export default function Index() {
   const [attempts, setAttempts] = useState([[]]);
   const [status, setStatus] = useState('PLAYING');
+  const [isInfoOpen, setInfoOpen] = useState(true);
   const { fruits, newFruits } = useLoaderData();
   const revalidator = useRevalidator();
 
@@ -84,13 +85,17 @@ export default function Index() {
   return (
     <div className="dark:bg-black" style={{ height: '100dvh' }}>
       <div className="text-center">
-        <div className="relative flex items-center justify-between h-20 p-4 border-b border-zinc-100 dark:border-zinc-900 lg:justify-center">
-          <h1 className="text-3xl font-bold lg:text-4xl dark:text-zinc-100">🍎 Fruit Match</h1>
-          <div className="flex items-center p-4 lg:absolute lg:top-0 lg:bottom-0 lg:right-0">
-            <button type="button" className="px-3 py-1 bg-blue-500 rounded-sm dark:text-zinc-100" onClick={reloadWindow}>
-              New <span className="sr-only lg:not-sr-only">Game</span>
-            </button>
-          </div>
+        <div className="relative flex items-center justify-between h-20 p-4 border-b border-zinc-100 dark:border-zinc-900">
+          <button type="button" className="h-10 px-3 py-1 rounded-sm dark:text-zinc-100" onClick={() => setInfoOpen(true)}>
+            <span className="sr-only">Learn about Fruit Match</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
+            </svg>
+          </button>
+          <h1 className="text-xl font-bold sm:text-2xl lg:text-4xl dark:text-zinc-100">🍎 Fruit Match</h1>
+          <button type="button" className="h-10 px-3 py-1 bg-blue-500 rounded-sm dark:text-zinc-100" onClick={reloadWindow}>
+            New <span className="sr-only lg:not-sr-only">Game</span>
+          </button>
         </div>
         <div className="flex flex-col-reverse max-w-2xl h-[calc(100dvh-5px-20px-16px-56px-80px)] gap-4 p-4 mx-auto overflow-y-auto overscroll-contain fruit-rows lg:py-10">
         {attempts.map((attempt, index) => (
@@ -143,6 +148,26 @@ export default function Index() {
                 New Game
               </button>
               <button type="button" className="px-4 py-1 text-lg font-semibold rounded-md bg-zinc-800 hover:bg-blue-700" onClick={handleCloseClick}>Close</button>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+      )}
+      {isInfoOpen && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="absolute inset-0 bg-white rounded-lg overscroll-contain ">
+        <div className="fixed inset-0 flex items-start justify-center px-4 py-10 overflow-auto md:items-center lg:p-20 dark:bg-black dark:text-white">
+          <div className="max-w-xl mx-auto text-center">
+            <p className="mb-4 text-5xl font-bold">🍎</p>
+            <h2 className="mb-4 text-xl font-bold md:text-3xl">About Fruit Match</h2>
+            <div  className="space-y-4 text-xl">
+              <p>The Fruit Match game was built by <a href="https://zachpatrick.com/" className="underline transition-colors duration-200 decoration-blue-500 hover:text-blue-500" target="_blank" rel="noopener noreferrer">Zach Patrick</a> after watching this <a href="https://www.instagram.com/theklemfamily/reel/C3eBuogNdlc/" className="underline transition-colors duration-200 decoration-blue-500 hover:text-blue-500" target="_blank" rel="noopener noreferrer">Instagram video</a>.</p>
+              <p>The objective of the game is to put the fruit in the correct order.</p>
+              <p>After each attempt you will get a hint showing how many fruit you have correct.</p>
+              <p>It&apos;s up to you to figure out which fruit are correct.</p>
+              <p>Good luck and have fun!</p>
+            </div>
+            <div className="flex items-center justify-center gap-4 mt-8">
+              <button type="button" className="px-4 py-1 text-lg font-semibold rounded-md bg-zinc-800 hover:bg-blue-700" onClick={() => setInfoOpen(false)}>Close</button>
             </div>
           </div>
         </div>
