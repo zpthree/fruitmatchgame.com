@@ -86,14 +86,14 @@ export default function Index() {
     <div className="dark:bg-black" style={{ height: '100dvh' }}>
       <div className="text-center">
         <div className="relative flex items-center justify-between h-20 p-4 border-b border-zinc-100 dark:border-zinc-900">
-          <button type="button" className="h-10 px-3 py-1 rounded-sm dark:text-zinc-100" onClick={() => setInfoOpen(true)}>
+          <button type="button" className="h-10 px-3 py-1 transition-colors duration-200 rounded-md dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-900" onClick={() => setInfoOpen(true)}>
             <span className="sr-only">Learn about Fruit Match</span>
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
             </svg>
           </button>
           <h1 className="text-xl font-bold sm:text-2xl lg:text-4xl dark:text-zinc-100">🍎 Fruit Match</h1>
-          <button type="button" className="h-10 px-3 py-1 bg-blue-500 rounded-sm dark:text-zinc-100" onClick={reloadWindow}>
+          <button type="button" className="h-10 px-3 py-1 transition-colors duration-200 bg-blue-500 rounded-md hover:bg-blue-700 text-zinc-100" onClick={reloadWindow}>
             New <span className="sr-only lg:not-sr-only">Game</span>
           </button>
         </div>
@@ -167,7 +167,7 @@ export default function Index() {
               <p>Good luck and have fun!</p>
             </div>
             <div className="flex items-center justify-center gap-4 mt-8">
-              <button type="button" className="px-4 py-1 text-lg font-semibold rounded-md bg-zinc-800 hover:bg-blue-700" onClick={() => setInfoOpen(false)}>Close</button>
+              <button type="button" className="px-4 py-1 text-lg font-semibold text-white bg-blue-500 rounded-md dark:bg-zinc-800 hover:bg-blue-700" onClick={() => setInfoOpen(false)}>Close</button>
             </div>
           </div>
         </div>
