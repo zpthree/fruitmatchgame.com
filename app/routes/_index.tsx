@@ -29,7 +29,7 @@ function shuffle(array) {
 
 export default function Index() {
   const [attempts, setAttempts] = useState([[]]);
-  const [status, setStatus] = useState('GAME_OVER');
+  const [status, setStatus] = useState('PLAYING');
   const [isInfoOpen, setInfoOpen] = useState(true);
   const { fruits, newFruits } = useLoaderData();
   const revalidator = useRevalidator();
