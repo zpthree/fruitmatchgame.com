@@ -160,7 +160,7 @@ export default function Index() {
             <p className="mb-4 text-5xl font-bold">🍎</p>
             <h2 className="mb-4 text-xl font-bold md:text-3xl">About Fruit Match</h2>
             <div  className="space-y-4 text-xl">
-              <p>The Fruit Match game was built by <a href="https://zachpatrick.com/" className="underline transition-colors duration-200 decoration-blue-500 hover:text-blue-500" target="_blank" rel="noopener noreferrer">Zach Patrick</a> after watching this <a href="https://www.instagram.com/theklemfamily/reel/C3eBuogNdlc/" className="underline transition-colors duration-200 decoration-blue-500 hover:text-blue-500" target="_blank" rel="noopener noreferrer">Instagram video</a>.</p>
+              <p>The Fruit Match game was built by <a href="https://zachpatrick.com/work/fruit-match-game" className="underline transition-colors duration-200 decoration-blue-500 hover:text-blue-500" target="_blank">Zach Patrick</a> after watching this <a href="https://www.instagram.com/theklemfamily/reel/C3eBuogNdlc/" className="underline transition-colors duration-200 decoration-blue-500 hover:text-blue-500" target="_blank" rel="noopener noreferrer">Instagram video</a>.</p>
               <p>The objective of the game is to put the fruit in the correct order.</p>
               <p>After each attempt you will get a hint showing how many fruit you have correct.</p>
               <p>It&apos;s up to you to figure out which fruit are correct.</p>
