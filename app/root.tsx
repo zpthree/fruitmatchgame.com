@@ -7,6 +7,7 @@ import {
   Scripts,
   ScrollRestoration,
 } from "@remix-run/react";
+import Fathom from "~/components/Fathom";
 import stylesheet from "~/tailwind.css";
 
 export const links: LinksFunction = () => [
@@ -23,6 +24,7 @@ export default function App() {
         <Links />
       </head>
       <body className="dark:bg-black">
+        <Fathom />
         <Outlet />
         <ScrollRestoration />
         <Scripts />
