@@ -22,6 +22,8 @@ export default function App() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7315173451239424"
+     crossOrigin="anonymous"></script>
       </head>
       <body className="dark:bg-black">
         <Fathom />
