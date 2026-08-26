@@ -1,2 +1,11 @@
 /// <reference types="@remix-run/dev" />
 /// <reference types="@remix-run/node" />
+
+declare module "*.webp" {
+  const src: string;
+  export default src;
+}
+
+interface Window {
+  showWinningOrder?: () => string[];
+}

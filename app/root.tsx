@@ -7,7 +7,6 @@ import {
   Scripts,
   ScrollRestoration,
 } from "@remix-run/react";
-import Fathom from "~/components/Fathom";
 import stylesheet from "~/tailwind.css";
 
 export const links: LinksFunction = () => [
@@ -22,11 +21,18 @@ export default function App() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7315173451239424"
-     crossOrigin="anonymous"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+          rel="stylesheet"
+        />
       </head>
-      <body className="dark:bg-black">
-        <Fathom />
+      <body className="bg-black text-white">
         <Outlet />
         <ScrollRestoration />
         <Scripts />
