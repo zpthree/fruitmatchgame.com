@@ -510,10 +510,10 @@ export default function Index() {
               <div className="flex items-center justify-center gap-4 mt-8">
                 <button
                   type="button"
-                  className="px-4 py-1 text-lg font-semibold text-white bg-zinc-800 rounded-md hover:bg-blue-700"
+                  className="px-4 py-1 text-lg font-semibold text-white bg-blue-500 rounded-md hover:bg-blue-700"
                   onClick={() => setInfoOpen(false)}
                 >
-                  Close
+                  Play
                 </button>
               </div>
             </div>
