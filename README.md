@@ -14,6 +14,21 @@ This starts your app in development mode, rebuilding assets on file changes.
 
 ## Deployment
 
+### Docker
+
+Build and start the production container:
+
+```sh
+docker compose up --build -d
+```
+
+Open http://localhost:1005. The app listens on port 1005 inside the container,
+and Docker publishes it on host port 1005.
+
+Stop the container with `docker compose down`.
+
+### Without Docker
+
 First, build your app for production:
 
 ```sh
