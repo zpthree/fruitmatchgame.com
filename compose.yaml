@@ -1,6 +1,10 @@
 services:
-  app:
+  fruitmatchgame:
     build: .
     ports:
       - "1005:1005"
     restart: unless-stopped
+networks:
+  default:
+    external: true
+    name: tunnels
