@@ -15,16 +15,7 @@ function ShareButton(stats: Stats) {
     return () => clearTimeout(timeout);
   }, [state]);
 
-  async function share() {
-    if (navigator.share) {
-      try {
-        await navigator.share(result);
-        return;
-      } catch (error) {
-        // Dismissing the share sheet should leave the clipboard untouched.
-        if (error instanceof Error && error.name === "AbortError") return;
-      }
-    }
+  async function copyChallenge() {
     try {
       await navigator.clipboard.writeText(message);
       setState("copied");
@@ -36,7 +27,7 @@ function ShareButton(stats: Stats) {
     <>
       <button
         className="btn"
-        onClick={share}
+        onClick={copyChallenge}
         disabled={state === "copied"}
         aria-live="polite"
       >

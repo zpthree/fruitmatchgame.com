@@ -45,7 +45,6 @@ function validStats(attempts: number, time: number): Stats | null {
 
 export function shareResult(stats: Stats) {
   return {
-    title: "Fruit Match",
     text: "Can you find the secret order and beat my score?",
     url: new URL(`?r=${resultCode(stats)}`, SITE_URL).href,
   };
