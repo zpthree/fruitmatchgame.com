@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/press-start-2p": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1",
     "@remix-run/css-bundle": "^2.7.2",
     "@remix-run/node": "^2.7.2",
     "@remix-run/react": "^2.7.2",

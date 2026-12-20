@@ -12,20 +12,46 @@ import { Icon } from "~/components/Icon";
 import { Results } from "~/components/Results";
 import { Row } from "~/components/Row";
 import { Timer } from "~/components/Timer";
+import { formatTime, parseSharedStats, shareResult, SITE_URL } from "~/score";
 
-function parseSharedStats(params: URLSearchParams) {
-  const attempts = Number(params.get("attempts"));
-  const time = Number(params.get("time"));
-  if (!Number.isSafeInteger(attempts) || attempts < 1) return null;
-  if (!params.get("time") || !Number.isSafeInteger(time) || time < 0)
-    return null;
-  return { attempts, time };
-}
+export const meta: MetaFunction<typeof loader> = ({ data }) => {
+  const stats = data?.sharedStats;
+  const title = stats
+    ? "Fruit Match | Can you beat my score?"
+    : "Fruit Match | Can you find the secret order?";
+  const description = stats
+    ? "Can you beat this score? Play Fruit Match and find the secret order of five fruits in as few guesses as possible."
+    : "Find the secret order of five fruits. Each guess tells you how many are in the right spot. Use the clues to solve the puzzle, then challenge a friend.";
+  const url = stats ? shareResult(stats).url : SITE_URL;
+  const image = new URL(url);
+  image.pathname = stats ? "/og.png" : "/fruit-match.png";
+  const imageAlt = stats
+    ? `Fruit Match solved in ${stats.attempts} ${
+        stats.attempts === 1 ? "guess" : "guesses"
+      }. Time ${formatTime(stats.time)}.`
+    : "Fruit Match. Five pixel-art fruits and a mystery score. Can you find the secret order?";
 
-export const meta: MetaFunction = () => [
-  { title: "Fruit Match" },
-  { name: "description", content: "Find the secret order of five fruits." },
-];
+  return [
+    { title },
+    { name: "description", content: description },
+    { tagName: "link", rel: "canonical", href: url },
+    { property: "og:type", content: "website" },
+    { property: "og:site_name", content: "Fruit Match" },
+    { property: "og:url", content: url },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:image", content: image.href },
+    { property: "og:image:type", content: "image/png" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: imageAlt },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: image.href },
+    { name: "twitter:image:alt", content: imageAlt },
+  ];
+};
 
 export function loader({ request }: LoaderFunctionArgs) {
   const sharedStats = parseSharedStats(new URL(request.url).searchParams);

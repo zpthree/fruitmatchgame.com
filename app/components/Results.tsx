@@ -2,24 +2,31 @@ import { useEffect, useState } from "react";
 import { Link } from "@remix-run/react";
 import { Hero, FruitImage, type Fruit } from "./Fruit";
 import { Icon } from "./Icon";
-import { formatTime } from "./Timer";
+import { formatTime, shareResult, type Stats } from "~/score";
 
-type Stats = { attempts: number; time: number };
-
-function ShareButton({ attempts, time }: Stats) {
+function ShareButton(stats: Stats) {
   const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
-  const url = new URL("https://fruitmatchgame.com");
-  url.searchParams.set("attempts", String(attempts));
-  url.searchParams.set("time", String(time));
+  const result = shareResult(stats);
+  const message = `${result.text}\n${result.url}`;
+
   useEffect(() => {
     if (state !== "copied") return;
     const timeout = setTimeout(() => setState("idle"), 2000);
     return () => clearTimeout(timeout);
   }, [state]);
 
-  async function copy() {
+  async function share() {
+    if (navigator.share) {
+      try {
+        await navigator.share(result);
+        return;
+      } catch (error) {
+        // Dismissing the share sheet should leave the clipboard untouched.
+        if (error instanceof Error && error.name === "AbortError") return;
+      }
+    }
     try {
-      await navigator.clipboard.writeText(url.href);
+      await navigator.clipboard.writeText(message);
       setState("copied");
     } catch {
       setState("manual");
@@ -29,7 +36,7 @@ function ShareButton({ attempts, time }: Stats) {
     <>
       <button
         className="btn"
-        onClick={copy}
+        onClick={share}
         disabled={state === "copied"}
         aria-live="polite"
       >
@@ -47,10 +54,11 @@ function ShareButton({ attempts, time }: Stats) {
       </button>
       {state === "manual" && (
         <label className="manual">
-          Copy this link to share your result
-          <input
+          Copy this challenge
+          <textarea
             readOnly
-            value={url.href}
+            rows={5}
+            value={message}
             onFocus={(event) => event.target.select()}
             onClick={(event) => event.currentTarget.select()}
           />
